@@ -7,7 +7,35 @@ To implement a basic lane detection pipeline using OpenCV by completing missing 
 - OpenCV (cv2)
 - NumPy
 - Matplotlib
+
+## Algorithm
+
+### Step 1: Start and Import Libraries
+Start the program and import the required Python libraries: `cv2` (OpenCV), `numpy`, and `matplotlib.pyplot`.
+
+### Step 2: Load the Input Image
+Read the target image (`NEHA IMAGE.jpeg`) from the file path using the `cv2.imread()` function.
+
+### Step 3: Convert Image to Grayscale
+Convert the loaded BGR color image into a single-channel grayscale image using `cv2.cvtColor()` with the `cv2.COLOR_BGR2GRAY` flag.
+
+### Step 4: Detect Edges using Canny Edge Detector
+Apply the `cv2.Canny()` function to the grayscale image with lower threshold `50` and upper threshold `150` to extract edge pixels.
+
+### Step 5: Detect Lines using Probabilistic Hough Transform
+Pass the edge-detected binary image into `cv2.HoughLinesP()` with distance resolution `1`, angle resolution `np.pi / 180`, vote threshold `100`, `minLineLength=50`, and `maxLineGap=10` to find the endpoint coordinates `(x1, y1, x2, y2)` of straight line segments.
+
+### Step 6: Draw Detected Lines on the Original Image
+Check if any lines are detected (`lines is not None`). Iterate through each set of line coordinates and draw green lines (`(0, 255, 0)`) of thickness `2` on the original image using `cv2.line()`.
+
+### Step 7: Display Output and Stop
+Convert the final image from BGR to RGB color format, display the results using `plt.imshow()`, and terminate the program.
+
 ## Program
+
+#### Developed by
+Name: NEHA S
+Register number: 212225100030
 ```
 import cv2
 import numpy as np
